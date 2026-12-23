@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual C IDE — Linguagem C &amp; Estrutura de Dados</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">C</span>
+      <div>
+        <h1>Visual C IDE</h1>
+        <span class="subtitle">Compilador GCC &amp; Visualizador de Estruturas</span>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Modo da IDE">
+      <button id="btn-mode-pure" class="mode-btn active" data-mode="pure">
+        Linguagem C Pura
+      </button>
+      <button id="btn-mode-ds" class="mode-btn" data-mode="ds">
+        Estrutura de Dados em C
+      </button>
+    </div>
+
+    <div class="actions">
+      <input id="filename-input" type="text" value="ola_mundo.c" title="Nome do arquivo .c" />
+      <button id="btn-save" class="btn secondary" title="Salvar arquivo">Salvar</button>
+      <button id="btn-compile" class="btn primary" title="Compilar e gerar .exe">Compilar (.exe)</button>
+      <button id="btn-run" class="btn success" title="Compilar e Executar (Ctrl+Enter)">▶ Compilar e Executar</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Sidebar: Arquivos e Templates -->
+    <aside class="sidebar">
+      <div class="panel-header">
+        <span>Arquivos &amp; Templates</span>
+        <button id="btn-new-file" class="icon-btn" title="Novo arquivo">+</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-label">Meus Arquivos (projects/)</div>
+        <ul id="file-list" class="item-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-label" id="templates-label">Templates C Pura</div>
+        <ul id="template-list" class="item-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Centro: Editor + Console -->
+    <section class="editor-column">
+      <div class="snippet-bar" id="snippet-bar">
+        <span class="snippet-label">Snippets:</span>
+        <button class="chip" data-snippet="printf">printf</button>
+        <button class="chip" data-snippet="scanf">scanf</button>
+        <button class="chip" data-snippet="for">for</button>
+        <button class="chip" data-snippet="struct">struct</button>
+        <button class="chip" data-snippet="malloc">malloc</button>
+        <button class="chip ds-only hidden" data-snippet="vds">visual_ds.h</button>
+      </div>
+
+      <div class="editor-wrapper">
+        <div id="line-numbers" class="line-numbers">1</div>
+        <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      </div>
+
+      <div class="bottom-panel">
+        <div class="bottom-tabs">
+          <button class="tab-btn active" data-tab="output">Console &amp; Saída</button>
+          <button class="tab-btn" data-tab="compiler">Compilador (GCC)</button>
+          <button class="tab-btn" data-tab="stdin">Entrada (stdin)</button>
+          <span id="exe-badge" class="exe-badge hidden"></span>
+        </div>
+
+        <div id="tab-output" class="tab-content active">
+          <pre id="console-output" class="console-pre">Pronto. Clique em "Compilar e Executar" ou pressione Ctrl+Enter.</pre>
+        </div>
+
+        <div id="tab-compiler" class="tab-content">
+          <pre id="compiler-output" class="console-pre">Nenhuma compilação realizada ainda.</pre>
+        </div>
+
+        <div id="tab-stdin" class="tab-content">
+          <textarea id="stdin-input" class="stdin-area" placeholder="Digite aqui os dados de entrada (stdin) que seu programa C vai ler com scanf/fgets..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direita: Painel Personalizado de Estrutura de Dados -->
+    <aside id="ds-panel" class="ds-panel hidden">
+      <div class="panel-header">
+        <span>Visualizador de Estrutura de Dados</span>
+        <select id="ds-type-select" class="ds-select">
+          <option value="list">Lista Encadeada</option>
+          <option value="stack">Pilha (Stack)</option>
+          <option value="queue">Fila (Queue)</option>
+          <option value="tree">Árvore Binária (BST)</option>
+        </select>
+      </div>
+
+      <div class="ds-controls">
+        <input id="ds-value-input" type="number" placeholder="Valor (ex: 42)" />
+        <button id="ds-btn-insert" class="btn primary small">Inserir</button>
+        <button id="ds-btn-remove" class="btn danger small">Remover</button>
+        <button id="ds-btn-clear" class="btn secondary small">Limpar</button>
+      </div>
+
+      <div class="ds-playback" id="ds-playback">
+        <span class="playback-label">Rastro C:</span>
+        <button id="ds-prev-step" class="btn secondary small" disabled>◀</button>
+        <span id="ds-step-counter">0 / 0</span>
+        <button id="ds-next-step" class="btn secondary small" disabled>▶</button>
+      </div>
+
+      <div class="ds-canvas-wrap">
+        <svg id="ds-svg" class="ds-svg" viewBox="0 0 600 360"></svg>
+      </div>
+
+      <div class="ds-inspector">
+        <div class="section-label">Inspetor de Memória &amp; Ponteiros</div>
+        <div id="ds-memory-list" class="memory-list">
+          <span class="muted">Nenhum nó alocado.</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Arquivos confidenciais e de ambiente
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# Artefatos de compilacao e executaveis
+build/
+*.exe
+*.o
+*.obj
+*.out
+
+# Dependencias
+node_modules/
